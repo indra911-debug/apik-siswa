@@ -1,0 +1,58 @@
+/* Mobile-first: menu di bawah pada HP, sidebar kiri pada laptop */
+:root { --biru: #bae6fd; --biru-muda: #e0f2fe; --tua: #0c4a6e; --teks: #0c2d48; --latar: #f4faff; }
+body { background: var(--latar); color: var(--teks); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+[hidden] { display: none !important; }
+h1 { font-size: 1.6rem; font-weight: 800; margin: 0; }
+
+.login { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--biru); }
+.login .kartu { max-width: 360px; width: 100%; }
+
+.kartu { background: #fff; border: 0; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; color: var(--teks); }
+.kepala { background: var(--biru); border-radius: 22px; padding: 20px; }
+.isi { display: flex; flex-direction: column; gap: 14px; padding: 14px 14px 90px; }
+.kartu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.angka { font-size: 2rem; font-weight: 800; }
+.hijau { color: #166534; } .kuning { color: #92400e; } .biru { color: #075985; } .merah { color: #991b1b; }
+
+.menu { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #fff; border-top: 1px solid #dbeafe; z-index: 10; }
+.menu-btn { flex: 1; border: 0; background: none; color: var(--tua); font-weight: 700; font-size: .8rem; padding: 18px 2px; }
+.menu-btn.aktif { background: var(--biru-muda); }
+
+.btn-utama { background: var(--tua); color: #fff; border-radius: 14px; padding: 12px; font-weight: 700; }
+.btn-utama:hover, .btn-utama:focus { background: #075985; color: #fff; }
+
+.daftar { display: flex; flex-direction: column; gap: 8px; }
+.baris { flex-direction: row; justify-content: space-between; align-items: center; text-align: left; }
+.baris small { display: block; overflow-wrap: anywhere; }
+.label-role { font-size: .75rem; font-weight: 700; white-space: nowrap; }
+
+.pesan { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20; background: #fee2e2; color: #7f1d1d; padding: 14px; border-radius: 14px; font-weight: 700; }
+.memuat { position: fixed; top: 10px; right: 10px; z-index: 15; background: var(--tua); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: .8rem; }
+
+@media (min-width: 900px) {
+  .menu { top: 0; right: auto; width: 220px; flex-direction: column; border-top: 0; border-right: 1px solid #dbeafe; padding: 16px 10px; gap: 6px; }
+  .menu-btn { flex: 0; text-align: left; padding: 14px 16px; border-radius: 12px; font-size: .95rem; }
+  .isi { margin-left: 220px; max-width: 900px; padding: 24px; }
+  .kartu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Tahap 3: menu bisa digeser di HP, isian penuh */
+.menu { overflow-x: auto; }
+.menu-btn { flex: 1 0 auto; padding-left: 10px; padding-right: 10px; }
+.kartu label { display: block; font-weight: 700; font-size: .9rem; }
+@media (min-width: 900px) { .menu-btn { flex: 0 0 auto; } }
+
+/* Tahap 4: pindai dan kartu */
+#kamera { width: 100%; max-width: 480px; margin: 0 auto; border-radius: 20px; overflow: hidden; background: #0c2d48; }
+.hasil { border-radius: 18px; padding: 18px; font-weight: 700; }
+.hasil strong { display: block; font-size: 1.5rem; }
+.hasil.berhasil { background: #dcfce7; color: #14532d; }
+.hasil.gagal { background: #fee2e2; color: #7f1d1d; }
+.lembar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kartu-qr { background: #fff; border: 2px solid var(--tua); border-radius: 12px; padding: 10px; text-align: center; font-size: .8rem; break-inside: avoid; }
+.kartu-qr img { width: 100%; max-width: 150px; height: auto; image-rendering: pixelated; }
+@media print {
+  .menu, .kepala, .tanpa-cetak, .pesan, .memuat { display: none !important; }
+  .isi { margin: 0; padding: 0; max-width: none; }
+  .lembar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
