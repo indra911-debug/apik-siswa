@@ -1,0 +1,81 @@
+/* Tampilan dasbor halaman Rekap & Laporan (hanya tampilan) */
+.statistik.ungu { background: linear-gradient(135deg, #d9f7e3, #f2fff6); border-color: #5fd08a; }
+.statistik.ungu::before { content: "👥"; background: #16a34a; font-size: 1.3rem; }
+.statistik .persen { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(255,255,255,.75); font-size: .8rem; font-weight: 800; }
+#isi[data-hal="rekap"] .r-wadah, #isi[data-hal="rekap"] .ringkasan-rekap { display: contents; }
+#isi[data-hal="rekap"] .ringkasan-rekap > .kartu { display: none; } /* grafik batang lama diganti grafik garis */
+#isi[data-hal="rekap"] .r-wadah > .kartu:first-child { background: linear-gradient(90deg, #0b3fb3, #1677f2); color: #fff; border: 0; }
+#isi[data-hal="rekap"] .r-wadah > .kartu:first-child strong { font-size: 1.1rem; }
+#isi[data-hal="rekap"] .kartu > strong { font-size: 1.08rem; color: #0b1f66; }
+#isi[data-hal="rekap"] .r-wadah > .kartu:first-child strong { color: #fff; }
+
+/* Tabel rekap */
+#isi[data-hal="rekap"] .geser { border-radius: 16px; }
+.tabel-rekap { border-collapse: separate; border-spacing: 0; }
+.tabel-rekap th { background: #0b3fb3; color: #fff; text-align: center; white-space: nowrap; padding: 8px 10px; }
+.tabel-rekap td { padding: 6px 10px; text-align: center; }
+.tabel-rekap td:nth-child(3) { text-align: left; font-weight: 600; }
+.tabel-rekap tbody tr:nth-child(even) td { background: #f3f7ff; }
+.tabel-rekap td:last-child { background: #dcfce7 !important; font-weight: 800; color: #166534; }
+
+/* Aksi laporan */
+#isi[data-hal="rekap"] .aksi { background: #fff; border: 2px solid #cbd9f5; border-radius: 16px; padding: 16px; flex-direction: column; box-shadow: 0 10px 24px rgba(14, 52, 130, .16); }
+#isi[data-hal="rekap"] .aksi::before { content: "📄 Aksi Laporan"; font-weight: 800; font-size: 1.08rem; color: #0b1f66; }
+#isi[data-hal="rekap"] .aksi .btn { flex: none; min-height: 46px; font-weight: 700; }
+#isi[data-hal="rekap"] .aksi .btn:nth-of-type(1) { background: linear-gradient(90deg, #16a34a, #15803d); }
+#isi[data-hal="rekap"] .aksi .btn:nth-of-type(2) { background: linear-gradient(90deg, #1d9bf0, #0b57d0); }
+
+/* Grafik dan peringkat */
+.r-grafik svg { max-width: none !important; }
+.r-peringkat .kartu.baris { padding: 8px 12px; border-left-width: 4px; }
+.r-peringkat .kartu.baris:nth-child(1) { background: #fff8db; }
+.r-peringkat .kartu.baris:nth-child(2) { background: #f1f5f9; }
+.r-peringkat .kartu.baris:nth-child(3) { background: #fff1e6; }
+.r-peringkat .label-role { font-size: .75rem; }
+
+/* Hari libur seperti tabel */
+.r-libur form { display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 10px; align-items: end; background: #f4f8ff; border-radius: 12px; padding: 10px; }
+.r-libur form .btn { min-height: 42px; }
+.r-libur-kepala, .r-libur-daftar .kartu.baris { display: grid; grid-template-columns: 120px 1fr 44px; align-items: center; gap: 8px; }
+.r-libur-kepala { background: #0b3fb3; color: #fff; font-weight: 700; padding: 8px 12px; border-radius: 10px 10px 0 0; margin-bottom: -10px; }
+.r-libur-daftar { gap: 0; max-height: 320px; overflow-y: auto; border: 1px solid #cbd9f5; border-radius: 0 0 10px 10px; }
+.isi .r-libur-daftar .kartu.baris { border: 0; border-bottom: 1px solid #e2e8f0; border-radius: 0; box-shadow: none; padding: 7px 12px; text-align: left; }
+.r-libur-daftar .kartu.baris:nth-child(even) { background: #f6f9ff; }
+.r-libur-daftar .r-ket { color: #334155; }
+.r-libur-daftar .label-role { font-size: 0; background: none; justify-self: end; }
+.r-libur-daftar .label-role::before { content: "🗑️"; font-size: 1.05rem; }
+@media (max-width: 599px) { .r-libur form { grid-template-columns: 1fr; } .r-libur-kepala, .r-libur-daftar .kartu.baris { grid-template-columns: 96px 1fr 32px; } }
+
+/* Susunan dasbor di laptop */
+@media (min-width: 900px) {
+  .isi[data-hal="rekap"] { max-width: 1320px; }
+  #isi[data-hal="rekap"] { display: grid; gap: 16px; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-areas: "kepala kepala kepala" "stat stat stat" "filter grafik peringkat" "info info aksi" "tabel tabel aksi" "libur libur kaldik"; }
+  #isi[data-hal="rekap"] > * { grid-column: 1 / -1; }
+  #isi[data-hal="rekap"] > .kepala { grid-area: kepala; }
+  #isi[data-hal="rekap"] .ringkasan-rekap > .kartu-grid { grid-area: stat; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #isi[data-hal="rekap"] .ringkasan-rekap .statistik { min-height: 88px; }
+  #isi[data-hal="rekap"] .ringkasan-rekap .statistik .angka { font-size: 1.9rem; }
+  #isi[data-hal="rekap"] > .r-filter { grid-area: filter; align-self: stretch; }
+  #isi[data-hal="rekap"] > .r-grafik { grid-area: grafik; align-self: stretch; }
+  #isi[data-hal="rekap"] > .r-peringkat { grid-area: peringkat; align-self: stretch; max-height: 520px; overflow-y: auto; }
+  #isi[data-hal="rekap"] .r-wadah > .kartu:first-child { grid-area: info; }
+  #isi[data-hal="rekap"] .r-wadah > .aksi { grid-area: aksi; align-self: start; }
+  #isi[data-hal="rekap"] .r-wadah > .geser { grid-area: tabel; }
+  #isi[data-hal="rekap"] .r-wadah > .kartu:not(:first-child) { grid-area: tabel; }
+  #isi[data-hal="rekap"] > .r-grafik { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: end; align-content: start; }
+  #isi[data-hal="rekap"] > .r-grafik > strong, #isi[data-hal="rekap"] > .r-grafik > div { grid-column: 1 / -1; }
+  #isi[data-hal="rekap"] > .r-libur { grid-area: libur; }
+  #isi[data-hal="rekap"] > .r-kaldik { grid-area: kaldik; }
+}
+@media print { #isi[data-hal="rekap"] { display: block; } .tabel-rekap th { background: #fff !important; color: #000 !important; } .tabel-rekap td { background: #fff !important; } }
+/* Urutan di HP: angka ringkas, filter, tabel, lalu grafik dan peringkat */
+#isi[data-hal="rekap"] > .kepala { order: 0; }
+#isi[data-hal="rekap"] .ringkasan-rekap > .kartu-grid { order: 1; }
+#isi[data-hal="rekap"] > .r-filter { order: 2; }
+#isi[data-hal="rekap"] .r-wadah > * { order: 3; }
+#isi[data-hal="rekap"] > .r-grafik { order: 4; }
+#isi[data-hal="rekap"] > .r-peringkat { order: 5; max-height: 460px; overflow-y: auto; }
+#isi[data-hal="rekap"] > .r-libur { order: 6; }
+#isi[data-hal="rekap"] > .r-kaldik { order: 7; }
+@media (max-width: 899px) { #isi[data-hal="rekap"] .ringkasan-rekap > .kartu-grid > :first-child { grid-column: 1 / -1; } }
