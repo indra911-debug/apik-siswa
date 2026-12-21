@@ -99,7 +99,7 @@ HALAMAN.beranda = async function () {
     });
 
   const pintasan = el('div', 'kartu-grid');
-  pintasan.append(ubin('pindai', 'Pindai QR', 'Absen masuk dan pulang'), ubin('absen', 'Absensi', 'Isi manual per kelas'),
+  pintasan.append(ubin('pindai', 'Pindai QR', 'Absen masuk'), ubin('absen', 'Absensi', 'Isi manual per kelas'),
     ubin('rekap', 'Rekap', 'Excel dan PDF'),
     user.role === 'ADMIN' ? ubin('siswa', 'Siswa', 'Data siswa dan kelas') : ubin('profil', 'Profil', 'Akun Anda'));
 

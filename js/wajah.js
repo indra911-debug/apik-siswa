@@ -166,10 +166,10 @@ async function rekamWajah(k, petunjuk) {
 
 HALAMAN.wajah = async function () {
   const admin = user.role === 'ADMIN';
-  const daftarPilihan = [['MASUK', 'Masuk'], ['PULANG', 'Pulang']];
+  const daftarPilihan = [['MASUK', 'Masuk']]; // hanya absen masuk
   if (admin) daftarPilihan.push(['UJI', 'Uji akurasi (tidak dicatat)']);
   const pm = pilihan('Jenis', 'mode', daftarPilihan);
-  pm.className = 'kartu';
+  pm.className = admin ? 'kartu' : 'kartu d-none'; // guru tidak perlu memilih
   const mode = pm.querySelector('select');
   const petunjuk = el('div', 'petunjuk');
   petunjuk.setAttribute('aria-live', 'polite');

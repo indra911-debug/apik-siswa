@@ -29,8 +29,8 @@ function bunyi(berhasil) {
 }
 
 HALAMAN.pindai = async function () {
-  const mode = pilihan('Jenis absen', 'mode', [['MASUK', 'Masuk'], ['PULANG', 'Pulang']]);
-  mode.className = 'kartu';
+  const mode = pilihan('Jenis absen', 'mode', [['MASUK', 'Masuk']]); // hanya absen masuk
+  mode.className = 'kartu d-none';
   const sMode = mode.querySelector('select');
   const kamera = el('div');
   kamera.id = 'kamera';
