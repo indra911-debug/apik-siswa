@@ -114,3 +114,11 @@ body { background: linear-gradient(180deg, #e0f2fe 0, #f4faff 320px) no-repeat #
 .unggah { border: 2px solid var(--biru); }
 .unggah .hasil { font-size: .9rem; }
 .btn-garis { border: 2px solid var(--tua); color: var(--tua); border-radius: 14px; font-weight: 700; padding: 10px; }
+
+/* Pindai wajah */
+.kamera-wajah { width: 100%; max-width: 480px; margin: 0 auto; }
+.kamera-wajah video { width: 100%; border-radius: 20px; background: #0c2d48; display: block; }
+.kamera-wajah video.cermin { transform: scaleX(-1); }
+.petunjuk { text-align: center; font-size: 1.3rem; font-weight: 800; min-height: 1.6em; }
+.centang { display: flex; flex-direction: row; gap: 8px; align-items: flex-start; }
+.btn-utama.bahaya, .btn-utama.bahaya:hover { background: #b91c1c; }
