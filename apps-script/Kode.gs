@@ -30,6 +30,11 @@ var AKSI = {
   liburDaftar:    { role: ['ADMIN'], fn: function () { return apiLiburDaftar_(); } },
   liburSimpan:    { role: ['ADMIN'], fn: function (d, u) { return apiLiburSimpan_(d, u); } },
   liburHapus:     { role: ['ADMIN'], fn: function (d, u) { return apiLiburHapus_(d, u); } },
+  // Kenaikan kelas, hapus absen, arsip rekap (Kenaikan.gs)
+  kenaikanCek:    { role: ['ADMIN'], fn: function (d, u) { return apiKenaikanCek_(d, u); } },
+  kenaikanSimpan: { role: ['ADMIN'], fn: function (d, u) { return apiKenaikanSimpan_(d, u); } },
+  absenHapus:     { role: ['ADMIN'], fn: function (d, u) { return apiAbsenHapus_(d, u); } },
+  arsipKelas:     { role: ['ADMIN'], fn: function (d, u) { return apiArsipKelas_(d, u); } },
   keluar:         { role: ROLE,      fn: function (d, u, s) { return apiKeluar_(d, u, s); } }
 };
 

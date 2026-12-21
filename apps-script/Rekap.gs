@@ -10,7 +10,7 @@ function cekFormatTanggal_(t) {
 
 // d = {idKelas, dari, sampai}. Guru hanya bisa melihat kelasnya sendiri.
 function apiRekap_(d, user) {
-  var kelas = cekKelas_(d.idKelas, user);
+  var kelas = kelasRekap_(d.idKelas, user); // Admin juga bisa membuka kelas tahun lalu (arsip)
   var dari = cekFormatTanggal_(d.dari), sampai = cekFormatTanggal_(d.sampai);
   if (dari > sampai) throw new Error('Rentang tanggal terbalik');
 
