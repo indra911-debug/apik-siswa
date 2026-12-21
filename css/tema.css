@@ -166,3 +166,8 @@ body { background: #eef3ff; color: #101b4d; }
   #isi[data-hal="wajah"] > .kartu:has(> .centang)::after { content: ''; grid-area: 2 / 2 / 6 / 3; background: #f1ecff; border-radius: 16px; margin: -10px -14px; z-index: 0; align-self: stretch; }
   #isi[data-hal="wajah"] > .kartu:has(> .centang) > :nth-child(n+5) { position: relative; z-index: 1; }
 }
+
+/* Logo sekolah menggantikan tulisan "AS" */
+.logo, .login .logo, .merek .logo, .logo.besar { font-size: 0; background: url(logo.png) center / contain no-repeat; border-radius: 0; }
+.login .logo.besar { width: 96px; height: 96px; }
+.merek .logo { width: 72px; height: 72px; }
