@@ -1,0 +1,10 @@
+/* Warna kartu Menu cepat di Beranda (urutan: QR, Wajah, Absensi, Rekap, Siswa/Profil) */
+.kartu-grid > .ubin:nth-child(1) { background: linear-gradient(150deg, #a855f7, #5b21ff); }
+.kartu-grid > .ubin:nth-child(2) { background: linear-gradient(150deg, #ff5fa2, #c0126b); }
+.kartu-grid > .ubin:nth-child(3) { background: linear-gradient(150deg, #1d9bf0, #0b57d0); }
+.kartu-grid > .ubin:nth-child(4) { background: linear-gradient(150deg, #22c55e, #07875a); }
+.kartu-grid > .ubin:nth-child(5) { background: linear-gradient(150deg, #ffad1f, #f2650c); }
+.kartu-grid > .ubin:nth-child(6) { background: linear-gradient(150deg, #14b8c6, #0e6f8a); }
+@media (max-width: 899px) {
+  .kartu-grid > .ubin:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
