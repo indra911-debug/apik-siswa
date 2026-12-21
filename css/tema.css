@@ -112,3 +112,57 @@ body { background: #eef3ff; color: #101b4d; }
 }
 .login { background: linear-gradient(160deg, rgba(8,22,70,.75), rgba(20,100,200,.35)), url(sekolah.jpg) center / cover no-repeat; }
 @media print { .kartu, .geser { box-shadow: none; border-width: 1px; } .hero::after { display: none; } }
+
+/* Halaman Wajah: hijau = absen sungguhan, abu-abu = latihan */
+.tanda-asli { background: #067647; color: #fff; font-weight: 800; text-align: center; padding: .75rem; border-radius: 14px; }
+#isi button.pindai-asli { background: #067647; border-color: #067647; color: #fff; font-size: 1.15rem; min-height: 68px; }
+.tanda-asli.uji { background: #b54708; }
+#isi button.pindai-asli.uji { background: #b54708; border-color: #b54708; }
+
+/* ===== Tata letak halaman Wajah ===== */
+#isi[data-hal="wajah"] .kepala { position: relative; }
+#isi[data-hal="wajah"] .kartu-latihan { background: #f4f8ff; }
+#isi[data-hal="wajah"] .kartu-latihan button:not(.bahaya):disabled { background: #dbeafe; color: #163a70; border-color: #93c5fd; opacity: .8; }
+#isi[data-hal="wajah"] .kotak-kamera .btn:not(.pindai-asli), #isi[data-hal="wajah"] .kotak-kamera button:not(.pindai-asli) { background: #e8f0ff; color: #163a70; border: 1px solid #b7cbf5; }
+#isi[data-hal="wajah"] .kartu:has(> .centang)::before { content: none; }
+#isi[data-hal="wajah"] .kartu:has(> .centang) small { background: #dbeafe; border-radius: 10px; padding: 10px 12px; font-weight: 700; }
+#isi[data-hal="wajah"] .kartu:has(> .centang) > strong { font-size: 1.15rem; }
+
+@media (min-width: 900px) {
+
+  /* Latihan: dua tombol berdampingan, hasil di kanan */
+  #isi[data-hal="wajah"] .kartu-latihan { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 14px; align-items: center; }
+  #isi[data-hal="wajah"] .kartu-latihan > * { grid-column: 1 / -1; }
+  #isi[data-hal="wajah"] .kartu-latihan > strong { grid-area: 1 / 1 / 2 / 3; }
+  #isi[data-hal="wajah"] .kartu-latihan > small { grid-area: 2 / 1 / 3 / 3; }
+  #isi[data-hal="wajah"] .kartu-latihan > button:nth-of-type(1) { grid-area: 3 / 1; }
+  #isi[data-hal="wajah"] .kartu-latihan > button:nth-of-type(2) { grid-area: 3 / 2; }
+  #isi[data-hal="wajah"] .kartu-latihan > .petunjuk { grid-area: 1 / 3 / 3 / 4; font-size: 1.05rem; }
+  #isi[data-hal="wajah"] .kartu-latihan > div:not(.petunjuk):not(.kamera-wajah) { grid-area: 3 / 3; }
+  #isi[data-hal="wajah"] .kartu-latihan > .bahaya { grid-column: 3; }
+
+  /* Jenis di kiri, Kamera di kanan */
+  #isi[data-hal="wajah"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-content: start; column-gap: 16px; }
+  #isi[data-hal="wajah"] > * { grid-column: 1 / -1; }
+  #isi[data-hal="wajah"] > .kartu:has(> label select[name="mode"]), #isi[data-hal="wajah"] > .kartu:has(select[name="mode"]) { grid-column: 1; align-self: stretch; }
+  #isi[data-hal="wajah"] > .kartu:has(select[name="mode"]) + .kotak-kamera { grid-column: 2; }
+  #isi[data-hal="wajah"] .kotak-kamera { display: grid; grid-template-columns: 1fr 1fr; }
+  #isi[data-hal="wajah"] .kotak-kamera > strong, #isi[data-hal="wajah"] .kotak-kamera > button:last-child { grid-column: 1 / -1; }
+
+  /* Daftar wajah: data siswa di kiri, izin orang tua di kanan */
+  #isi[data-hal="wajah"] > .kartu:has(> .centang) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  #isi[data-hal="wajah"] > .kartu:has(> .centang) > strong { grid-column: 1 / -1; }
+  #isi[data-hal="wajah"] > .kartu:has(> .centang) > :nth-child(2) { grid-area: 2 / 1; }
+  #isi[data-hal="wajah"] > .kartu:has(> .centang) > :nth-child(3) { grid-area: 3 / 1; }
+  #isi[data-hal="wajah"] > .kartu:has(> .centang) > :nth-child(4) { grid-area: 4 / 1; }
+  #isi[data-hal="wajah"] > .kartu:has(> .centang) > :nth-child(5) { grid-area: 2 / 2; }
+  #isi[data-hal="wajah"] > .kartu:has(> .centang) > :nth-child(6) { grid-area: 3 / 2; }
+  #isi[data-hal="wajah"] > .kartu:has(> .centang) > :nth-child(7) { grid-area: 4 / 2; }
+  #isi[data-hal="wajah"] > .kartu:has(> .centang) > :nth-child(8) { grid-area: 5 / 2; }
+}
+#isi[data-hal="wajah"] > .kartu:has(select[name="mode"]) label::before { content: '🗓️ '; }
+@media (min-width: 900px) {
+  /* panel ungu muda di belakang bagian izin orang tua */
+  #isi[data-hal="wajah"] > .kartu:has(> .centang)::after { content: ''; grid-area: 2 / 2 / 6 / 3; background: #f1ecff; border-radius: 16px; margin: -10px -14px; z-index: 0; align-self: stretch; }
+  #isi[data-hal="wajah"] > .kartu:has(> .centang) > :nth-child(n+5) { position: relative; z-index: 1; }
+}
