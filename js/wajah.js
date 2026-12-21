@@ -195,9 +195,9 @@ HALAMAN.wajah = async function () {
   };
 
   $('isi').replaceChildren(judul('Wajah', 'Absen dengan wajah'), pm, mulai, petunjuk, kamera, hasil, stop, ganti);
-  if (!admin) return;
+  if (!admin && user.role !== 'GURU') return; // wali kelas: server hanya memberi kelasnya sendiri
 
-  // ---- Pendaftaran wajah (Admin) ----
+  // ---- Pendaftaran wajah (Admin dan wali kelas) ----
   const kelas = await api('kelasDaftar');
   if (halamanAktif !== 'wajah' || !kelas.length) return;
   const pk = pilihan('Kelas', 'kelas', kelas.map((x) => [x.id, x.nama]));
