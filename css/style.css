@@ -109,3 +109,8 @@ body { background: linear-gradient(180deg, #e0f2fe 0, #f4faff 320px) no-repeat #
   .menu-lain { display: none; }
 }
 @media print { .menu, .hero { display: none !important; } .kartu { box-shadow: none; } body { background: #fff; } }
+
+/* Unggah file siswa */
+.unggah { border: 2px solid var(--biru); }
+.unggah .hasil { font-size: .9rem; }
+.btn-garis { border: 2px solid var(--tua); color: var(--tua); border-radius: 14px; font-weight: 700; padding: 10px; }
