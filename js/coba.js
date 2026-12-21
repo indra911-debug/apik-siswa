@@ -54,8 +54,8 @@ function kartuCobaWajah() {
     segarkan();
   };
 
-  const kartu = el('div', 'kartu');
-  kartu.append(el('strong', '', 'Coba wajah saya sendiri'),
+  const kartu = el('div', 'kartu kartu-latihan');
+  kartu.append(el('strong', '', '💡 LATIHAN: Coba Wajah Saya Sendiri'),
     el('small', '', 'Hanya percobaan: tidak disimpan, tidak dikirim, tidak mencatat absen.'),
     rekam, kenali, petunjuk, kamera, hasil, hapus);
   segarkan();
@@ -67,5 +67,22 @@ HALAMAN.wajah = async function () {
   const selesai = wajahAsli(); // tampilan asli langsung tergambar sebelum menunggu server
   const kepala = $('isi').querySelector('.kepala');
   if (kepala) kepala.after(kartuCobaWajah());
+  // Tandai pindai sungguhan dengan warna hijau agar tidak tertukar dengan latihan
+  const mulai = [...$('isi').querySelectorAll('button')].find((b) => b.textContent === 'Mulai pindai wajah');
+  if (mulai) {
+    mulai.classList.add('pindai-asli');
+    mulai.textContent = '✅ Mulai pindai wajah (ABSEN SISWA)';
+    const tanda = el('div', 'tanda-asli', 'ABSEN SISWA SUNGGUHAN: tercatat di rekap');
+    (mulai.previousElementSibling || mulai).before(tanda);
+    // Mode "Uji akurasi" tidak mencatat, jadi tulisannya ikut berubah
+    const mode = $('isi').querySelector('select[name="mode"]');
+    if (mode) mode.addEventListener('change', () => {
+      const uji = mode.value === 'UJI';
+      tanda.textContent = uji ? 'UJI DATA SISWA: tidak dicatat' : 'ABSEN SISWA SUNGGUHAN: tercatat di rekap';
+      mulai.textContent = uji ? '🔎 Mulai pindai wajah (UJI)' : '✅ Mulai pindai wajah (ABSEN SISWA)';
+      tanda.classList.toggle('uji', uji);
+      mulai.classList.toggle('uji', uji);
+    });
+  }
   await selesai;
 };
