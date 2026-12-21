@@ -78,3 +78,37 @@ body { background: #eef3ff; color: #101b4d; }
 .login { background: url(sekolah.svg) center bottom / min(720px, 100%) no-repeat, linear-gradient(160deg, var(--navy), #12a8f5); }
 .login .logo { background: var(--ungu); }
 @media print { .menu, .hero, .kepala, .ringkasan-rekap { display: none !important; } body { background: #fff; } .tabel-rekap th { background: #fff; color: #000; } }
+
+/* Kotak lebih tebal (mengikuti SIM GTK) */
+.kartu, .geser { border: 2px solid #cbd9f5; box-shadow: 0 10px 24px rgba(14, 52, 130, .16); }
+.isi .kartu.baris { border-left: 6px solid var(--ungu); }
+.form-control, .form-select { border: 2px solid #b9c9ee; border-radius: 12px; }
+.statistik { border: 2px solid; border-radius: 20px; min-height: 104px; align-content: center; box-shadow: 0 12px 24px rgba(30, 64, 140, .18), 0 2px 0 #fff inset; }
+.statistik.hijau { background: linear-gradient(135deg, #c4f1da, #eafcf3); border-color: #6fd6a4; }
+.statistik.kuning { background: linear-gradient(135deg, #ffe6a3, #fff7df); border-color: #f5bd3f; }
+.statistik.biru { background: linear-gradient(135deg, #c7e0ff, #edf5ff); border-color: #7db2f7; }
+.statistik.merah { background: linear-gradient(135deg, #ffcbd8, #ffeef2); border-color: #f58aa3; }
+.statistik::before { width: 52px; height: 52px; border-radius: 16px; font-size: 1.6rem; box-shadow: 0 6px 12px rgba(30, 64, 140, .22); }
+.statistik .angka { font-size: 2.3rem; }
+.ubin { position: relative; border-radius: 22px; min-height: 160px; padding-bottom: 46px; text-shadow: 0 2px 4px rgba(0,0,0,.3);
+  box-shadow: 0 14px 26px rgba(30, 50, 130, .32), 0 3px 0 rgba(255,255,255,.38) inset, 0 -10px 18px rgba(0,0,0,.14) inset; }
+.ubin strong { font-size: 1.1rem; }
+.ubin .ikon { width: 60px; height: 60px; padding: 13px; border-radius: 18px; box-shadow: 0 4px 10px rgba(0,0,0,.16), 0 2px 0 rgba(255,255,255,.4) inset; }
+.ubin::after { content: "→"; position: absolute; right: 10px; bottom: 10px; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--navy); display: grid; place-items: center; font-weight: 800; text-shadow: none; box-shadow: 0 4px 10px rgba(0,0,0,.28); }
+
+/* Header foto sekolah */
+.kepala { background: linear-gradient(100deg, rgba(8,22,52,.92) 0%, rgba(14,56,140,.66) 48%, rgba(20,80,180,.12) 100%), url(sekolah.jpg) center 55% / cover no-repeat;
+  min-height: 150px; padding: 18px 22px; text-shadow: 0 1px 3px rgba(0,0,0,.45); box-shadow: 0 12px 28px rgba(20,60,140,.25); }
+.hero { background: linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.72) 40%, rgba(255,255,255,0) 72%), url(sekolah.jpg) center 55% / cover no-repeat;
+  color: #0b1b3a; min-height: 190px; padding: 22px 22px 28px; box-shadow: 0 12px 28px rgba(20,60,140,.25); }
+.hero h1 { color: #0b2a6b; font-size: 1.7rem; }
+.hero small { font-weight: 700; color: #23406e; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: linear-gradient(90deg, #1d4ed8 0 72%, #fbbf24 72%); }
+.cincin { color: #fff; align-self: flex-end; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+.cincin small { color: #fff; }
+@media (max-width: 599px) {
+  .hero { background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.7) 55%, rgba(255,255,255,0) 100%), url(sekolah.jpg) center bottom / cover no-repeat; min-height: 230px; align-items: flex-start; }
+  .ubin { min-height: 140px; }
+}
+.login { background: linear-gradient(160deg, rgba(8,22,70,.75), rgba(20,100,200,.35)), url(sekolah.jpg) center / cover no-repeat; }
+@media print { .kartu, .geser { box-shadow: none; border-width: 1px; } .hero::after { display: none; } }
