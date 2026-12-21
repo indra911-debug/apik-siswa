@@ -18,6 +18,11 @@ function ikon(nama) {
   const s = document.createElementNS(ns, 'svg');
   s.setAttribute('viewBox', '0 0 24 24');
   s.setAttribute('class', 'ikon');
+  s.setAttribute('width', 24);
+  s.setAttribute('height', 24);
+  s.setAttribute('fill', 'none');
+  s.setAttribute('stroke', 'currentColor');
+  s.setAttribute('stroke-width', 2);
   s.setAttribute('aria-hidden', 'true');
   const p = document.createElementNS(ns, 'path');
   p.setAttribute('d', IKON[nama]);
