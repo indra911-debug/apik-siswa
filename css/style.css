@@ -56,3 +56,14 @@ h1 { font-size: 1.6rem; font-weight: 800; margin: 0; }
   .isi { margin: 0; padding: 0; max-width: none; }
   .lembar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Tahap 6: rekap */
+.geser { overflow-x: auto; background: #fff; border-radius: 14px; }
+.tabel-rekap { margin: 0; font-size: .85rem; }
+.aksi { display: flex; gap: 8px; flex-wrap: wrap; }
+.aksi .btn { flex: 1; }
+@media print {
+  .aksi { display: none !important; }
+  .geser { overflow: visible; }
+  .tabel-rekap { font-size: 10pt; }
+}
