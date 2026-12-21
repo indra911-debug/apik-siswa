@@ -34,10 +34,17 @@ function ringkasanRekap() {
   const jumlah = [3, 4, 5, 6, 7].map((k) => [...tabel.rows].reduce((n, r) => n + (Number(r.cells[k].textContent) || 0), 0));
   const kotak = el('div', 'ringkasan-rekap tanpa-cetak');
   const grid = el('div', 'kartu-grid');
+  const semua = jumlah.reduce((a, n) => a + n, 0);
+  const persen = (n) => semua ? (Math.round(n * 1000 / semua) / 10).toLocaleString('id-ID') + '%' : '';
+  const total = el('div', 'kartu statistik ungu');
+  total.append(el('div', 'angka', tabel.rows.length), el('div', '', 'Total siswa'));
+  grid.append(total);
   [['Hadir', jumlah[0], 'hijau'], ['Terlambat', jumlah[1], 'kuning'], ['Izin / sakit', jumlah[2] + jumlah[3], 'biru'], ['Alpa', jumlah[4], 'merah']]
     .forEach(([label, n, warna]) => {
       const k = el('div', 'kartu statistik ' + warna);
-      k.append(el('div', 'angka', n), el('div', '', label));
+      const ket = el('div', '', label);
+      if (persen(n)) ket.append(el('span', 'persen', persen(n))); // persen dari semua catatan
+      k.append(el('div', 'angka', n), ket);
       grid.append(k);
     });
   const grafik = el('div', 'grafik');
