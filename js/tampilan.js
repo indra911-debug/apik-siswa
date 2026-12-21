@@ -113,7 +113,7 @@ function petunjukAwal() {
   const k = el('div', 'kartu mulai');
   k.append(el('strong', '', 'Mulai di sini'));
   if (user.role !== 'ADMIN') {
-    k.append(el('div', '', 'Belum ada kelas untuk Anda. Minta Admin mengisi email wali kelas.'));
+    k.append(el('div', '', 'Anda bukan wali kelas, jadi tidak ada data kelas di akun ini. Untuk absen piket, gunakan menu Pindai QR atau Wajah.'));
     return k;
   }
   const daftar = el('ol');

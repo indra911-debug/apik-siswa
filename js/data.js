@@ -118,7 +118,7 @@ HALAMAN.absen = async function () {
   const kelas = await api('kelasDaftar');
   if (halamanAktif !== 'absen') return;
   if (!kelas.length) {
-    $('isi').replaceChildren(judul('Absensi', 'Belum ada kelas untuk Anda. Hubungi Admin.'));
+    $('isi').replaceChildren(judul('Absensi', user.role === 'ADMIN' ? 'Belum ada kelas.' : 'Anda bukan wali kelas.'));
     return;
   }
   const atas = el('div', 'kartu');
