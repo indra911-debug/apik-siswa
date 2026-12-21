@@ -21,9 +21,9 @@ var AKSI = {
   jamSimpan:      { role: ['ADMIN'], fn: function (d, u) { return apiJamSimpan_(d, u); } },
   kartu:          { role: ['ADMIN'], fn: function (d, u) { return apiKartu_(d, u); } },
   // Tahap 5 (wajah)
-  wajahDaftar:    { role: ['ADMIN'], fn: function (d, u) { return apiWajahDaftar_(d, u); } },
-  wajahSimpan:    { role: ['ADMIN'], fn: function (d, u) { return apiWajahSimpan_(d, u); } },
-  wajahHapus:     { role: ['ADMIN'], fn: function (d, u) { return apiWajahHapus_(d, u); } },
+  wajahDaftar:    { role: ['ADMIN','GURU'], fn: function (d, u) { return apiWajahDaftar_(d, u); } },
+  wajahSimpan:    { role: ['ADMIN','GURU'], fn: function (d, u) { return apiWajahSimpan_(d, u); } },
+  wajahHapus:     { role: ['ADMIN','GURU'], fn: function (d, u) { return apiWajahHapus_(d, u); } },
   wajahCocok:     { role: ROLE,      fn: function (d, u) { return apiWajahCocok_(d, u); } },
   // Tahap 6
   rekap:          { role: ['ADMIN','GURU'], fn: function (d, u) { return apiRekap_(d, u); } },

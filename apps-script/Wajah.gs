@@ -75,6 +75,7 @@ function apiWajahSimpan_(d, user) {
   return denganKunci_(function () {
     var s = baca_('SISWA').filter(function (x) { return x.ID_SISWA === d.idSiswa; })[0];
     if (!s || s.STATUS !== 'AKTIF') throw new Error('Siswa tidak ditemukan atau nonaktif');
+    if (user.role !== 'ADMIN') cekKelas_(s.ID_KELAS, user); // wali kelas hanya kelasnya sendiri
 
     // Cegah salah daftar: wajah ini tidak boleh mirip siswa lain
     data.forEach(function (c) {
@@ -96,6 +97,11 @@ function apiWajahSimpan_(d, user) {
 // Hapus angka wajah (siswa lulus, pindah, atau izin dicabut)
 function apiWajahHapus_(d, user) {
   return denganKunci_(function () {
+    if (user.role !== 'ADMIN') { // wali kelas hanya kelasnya sendiri
+      var s = baca_('SISWA').filter(function (x) { return x.ID_SISWA === d.idSiswa; })[0];
+      if (!s) throw new Error('Siswa tidak ditemukan');
+      cekKelas_(s.ID_KELAS, user);
+    }
     var sh = lembarW_('WAJAH');
     bacaW_('WAJAH').filter(function (x) { return x.ID_SISWA === d.idSiswa; }).reverse()
       .forEach(function (x) {
